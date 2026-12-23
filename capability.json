@@ -1,0 +1,520 @@
+{
+  "schemaVersion": "1",
+  "name": "@nuxt-layers/booking",
+  "version": "0.0.0",
+  "classification": "domain",
+  "status": "target-contract",
+  "provides": [
+    {
+      "capability": "Booking",
+      "contractVersion": "1.0.0",
+      "interfaces": [
+        "availability",
+        "reservation-hold",
+        "reservation-confirmation",
+        "reservation-change",
+        "reservation-history",
+        "offering-management",
+        "recurring-reservations",
+        "waitlist",
+        "booking-entitlement",
+        "booking-reconciliation",
+        "booking-reporting",
+        "booking-events",
+        "booking-presentation",
+        "booking-help",
+        "booking-messages"
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "capability": "Clock",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "current-time",
+        "time-zone-interpretation",
+        "temporal-arithmetic",
+        "rule-provenance"
+      ],
+      "purpose": "Trusted time and calendar interpretation."
+    },
+    {
+      "capability": "IAMIntegration",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": false,
+      "interfaces": [
+        "caller-resolution",
+        "access-decision-port"
+      ],
+      "purpose": "Trusted caller, scope and authorisation."
+    },
+    {
+      "capability": "Configuration",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "setting-declaration",
+        "effective-settings",
+        "setting-change",
+        "configuration-resource-context"
+      ],
+      "purpose": "Versioned effective settings."
+    },
+    {
+      "capability": "UUIDGenerator",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": false,
+      "interfaces": [
+        "generate-uuid"
+      ],
+      "purpose": "Stable opaque IDs."
+    },
+    {
+      "capability": "ErrorNormalisation",
+      "contractVersion": "^0.1.0",
+      "optional": false,
+      "interfaces": [
+        "normalise-error",
+        "format-standard-error"
+      ],
+      "purpose": "Safe source error projection."
+    },
+    {
+      "capability": "Audit",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "evidence-definition",
+        "evidence-intake"
+      ],
+      "purpose": "Accountable evidence custody."
+    },
+    {
+      "capability": "Logging",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": false,
+      "interfaces": [
+        "diagnostic-definitions",
+        "diagnostic-intake"
+      ],
+      "purpose": "Structured operational diagnostics."
+    },
+    {
+      "capability": "MessageQueue",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": false,
+      "interfaces": [
+        "message-handoff",
+        "consumer-acknowledgement"
+      ],
+      "purpose": "Durable source event handoff."
+    },
+    {
+      "capability": "Integrations",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "provider-operation",
+        "callback-intake",
+        "connection-management"
+      ],
+      "purpose": "Verified external authority operations."
+    },
+    {
+      "capability": "Scheduler",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "schedule-registration",
+        "occurrence-dispatch"
+      ],
+      "purpose": "Due maintenance triggers."
+    },
+    {
+      "capability": "Workflow",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "approval-outcome",
+        "procedure-requirement-evidence"
+      ],
+      "purpose": "Durable execution and governed procedure evidence."
+    },
+    {
+      "capability": "Caching",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "cache-read",
+        "cache-write",
+        "cache-invalidation"
+      ],
+      "purpose": "Scoped advisory cache."
+    },
+    {
+      "capability": "Notifications",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "notice-intake",
+        "delivery-status"
+      ],
+      "purpose": "Booking notice intent and receipt."
+    },
+    {
+      "capability": "SemanticPresentationTheme",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "effective-theme"
+      ],
+      "purpose": "Effective theme for presentation."
+    },
+    {
+      "capability": "UI",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "component-library",
+        "interaction-primitives"
+      ],
+      "purpose": "Shared presentation primitives."
+    },
+    {
+      "capability": "LegalCompliance",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "qualified-constraint"
+      ],
+      "purpose": "Verified applicable legal obligations and exceptions."
+    },
+    {
+      "capability": "Privacy",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "rights-request",
+        "retention-coordination",
+        "disclosure-constraint"
+      ],
+      "purpose": "Verified retention, rights, disposition and legal hold decisions."
+    },
+    {
+      "capability": "Asset",
+      "contractVersion": "^1.0.0",
+      "optional": true,
+      "interfaces": [
+        "asset-registry",
+        "asset-operations",
+        "asset-lifecycle"
+      ],
+      "purpose": "Verified asset eligibility, restrictions and custody commitments."
+    },
+    {
+      "capability": "Facility",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "facility-interrogation",
+        "zone-governance"
+      ],
+      "purpose": "Verified facility resource constraints."
+    },
+    {
+      "capability": "Events",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "event-query",
+        "event-restrictions",
+        "event-programme"
+      ],
+      "purpose": "Verified session programme, ceiling and closures."
+    },
+    {
+      "capability": "Course",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "offering-query",
+        "course-publication"
+      ],
+      "purpose": "Verified course/session restrictions where nominated."
+    },
+    {
+      "capability": "Inventory",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "stock-reservation"
+      ],
+      "purpose": "Authoritative stock commitment receipts."
+    },
+    {
+      "capability": "Membership",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "membership-standing",
+        "membership-benefits"
+      ],
+      "purpose": "Verified scheme benefit eligibility/quota."
+    },
+    {
+      "capability": "Subscription",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "entitlement-decision",
+        "licensed-allocation"
+      ],
+      "purpose": "Verified entitlement facts."
+    },
+    {
+      "capability": "Order",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "order-acceptance",
+        "commercial-obligation"
+      ],
+      "purpose": "Verified order acceptance where required."
+    },
+    {
+      "capability": "Billing",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "charge-assessment",
+        "commercial-evidence"
+      ],
+      "purpose": "Verified charge/deposit requirement and receipt where required."
+    },
+    {
+      "capability": "PaymentGateway",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "payment-queries",
+        "payment-reconciliation"
+      ],
+      "purpose": "Verified funds-operation receipt where required."
+    },
+    {
+      "capability": "AttendanceService",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "presence-observations",
+        "attendance-findings",
+        "participation-eligibility",
+        "attendance-views",
+        "participation-history",
+        "attendance-change"
+      ],
+      "purpose": "Verified participation evidence where required by configured outcome."
+    },
+    {
+      "capability": "Location",
+      "contractVersion": "^1.0.0",
+      "optional": true,
+      "interfaces": [
+        "place-registry",
+        "place-verification"
+      ],
+      "purpose": "Verified location facts when needed."
+    },
+    {
+      "capability": "Policy",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "purpose": "Qualified governed terms and required procedure conditions where applicable; catalogue requires-list reconciliation outstanding.",
+      "interfaces": [
+        "policy-evaluation",
+        "policy-definition-intake"
+      ]
+    }
+  ],
+  "publicExports": [
+    ".",
+    "./contracts",
+    "./nuxt",
+    "./presentation"
+  ],
+  "ports": [
+    {
+      "port": "pool",
+      "optional": false,
+      "purpose": "Owner-scoped transactional PostgreSQL resource."
+    },
+    {
+      "port": "clock",
+      "optional": false,
+      "purpose": "Qualified time and calendar interpretation."
+    },
+    {
+      "port": "resolveCaller",
+      "optional": false,
+      "purpose": "Trusted IAM context."
+    },
+    {
+      "port": "decide",
+      "optional": false,
+      "purpose": "Resource-specific access decision."
+    },
+    {
+      "port": "configuration",
+      "optional": false,
+      "purpose": "Effective settings and receipts"
+    },
+    {
+      "port": "generateUuid",
+      "optional": false,
+      "purpose": "Opaque UUID generation"
+    },
+    {
+      "port": "audit",
+      "optional": false,
+      "purpose": "Accountable evidence custody"
+    },
+    {
+      "port": "logging",
+      "optional": false,
+      "purpose": "Safe diagnostics"
+    },
+    {
+      "port": "messageQueue",
+      "optional": false,
+      "purpose": "Durable transport custody"
+    },
+    {
+      "port": "integrations",
+      "optional": true,
+      "purpose": "Verified external authority"
+    },
+    {
+      "port": "scheduler",
+      "optional": true,
+      "purpose": "Registered maintenance triggers"
+    },
+    {
+      "port": "workflow",
+      "optional": true,
+      "purpose": "Governed procedure evidence and durable coordination"
+    },
+    {
+      "port": "policy",
+      "optional": true,
+      "purpose": "Qualified governed terms and constraints"
+    },
+    {
+      "port": "legalCompliance",
+      "optional": true,
+      "purpose": "Qualified legal constraints"
+    },
+    {
+      "port": "privacy",
+      "optional": true,
+      "purpose": "Qualified rights and disposition"
+    },
+    {
+      "port": "asset",
+      "optional": true,
+      "purpose": "Scoped asset eligibility and obligations"
+    },
+    {
+      "port": "facility",
+      "optional": true,
+      "purpose": "Scoped facility restrictions"
+    },
+    {
+      "port": "location",
+      "optional": true,
+      "purpose": "Qualified place facts"
+    },
+    {
+      "port": "events",
+      "optional": true,
+      "purpose": "Session restrictions"
+    },
+    {
+      "port": "course",
+      "optional": true,
+      "purpose": "Course offering restrictions"
+    },
+    {
+      "port": "inventory",
+      "optional": true,
+      "purpose": "Stock commitment receipts"
+    },
+    {
+      "port": "membership",
+      "optional": true,
+      "purpose": "Membership entitlements"
+    },
+    {
+      "port": "subscription",
+      "optional": true,
+      "purpose": "Subscription entitlement"
+    },
+    {
+      "port": "order",
+      "optional": true,
+      "purpose": "Commercial obligation"
+    },
+    {
+      "port": "billing",
+      "optional": true,
+      "purpose": "Charge and deposit evidence"
+    },
+    {
+      "port": "paymentGateway",
+      "optional": true,
+      "purpose": "Funds receipt verification"
+    },
+    {
+      "port": "attendance",
+      "optional": true,
+      "purpose": "Verified participation"
+    },
+    {
+      "port": "notifications",
+      "optional": true,
+      "purpose": "Notice intent custody"
+    },
+    {
+      "port": "caching",
+      "optional": true,
+      "purpose": "Scoped advisory cache"
+    },
+    {
+      "port": "sourceChanges",
+      "optional": true,
+      "purpose": "Independent authentication and authoritative read-back for configured inbound source changes."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "artefact": "booking",
+  "requirements": [
+    {
+      "id": "owned-database",
+      "kind": "database",
+      "port": "pool",
+      "contract": "CONTRACT.md",
+      "compatibility": "pg-compatible PostgreSQL 18; owner-scoped migration/runtime/diagnostic roles, RLS, durable transactions and consistent backup/recovery; DB-01; no search extension requirement.",
+      "optional": false,
+      "failureBehavior": "Refuse affected writes, preserve allocations, report unavailable or unknown if commit was possible; freeze and reconcile after recovery."
+    },
+    {
+      "id": "trusted-time",
+      "kind": "host-control",
+      "port": "clock.readAssurance",
+      "contract": "CONTRACT.md",
+      "compatibility": "Qualified current UTC assurance, read-only evidence via Clock and host; UTC-01 and applicable APP-03. No unqualified system fallback.",
+      "optional": false,
+      "failureBehavior": "Refuse time-dependent decisions, keep existing commitments protected; advisory results explicitly stale or unavailable."
+    }
+  ]
+}
