@@ -85,8 +85,7 @@
     },
     {
       "capability": "Audit",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1",
       "optional": false,
       "interfaces": [
         "evidence-definition",
@@ -217,8 +216,7 @@
     },
     {
       "capability": "Asset",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1.0.0",
       "optional": true,
       "interfaces": [
         "asset-registry",
@@ -327,14 +325,16 @@
       "purpose": "Verified funds-operation receipt where required."
     },
     {
-      "capability": "Attendance",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "capability": "AttendanceService",
+      "contractVersion": "^1",
       "optional": true,
       "interfaces": [
         "presence-observations",
         "attendance-findings",
-        "participation-eligibility"
+        "participation-eligibility",
+        "attendance-views",
+        "participation-history",
+        "attendance-change"
       ],
       "purpose": "Verified participation evidence where required by configured outcome."
     },
@@ -353,7 +353,11 @@
       "contractVersion": null,
       "contractStatus": "unpublished",
       "optional": true,
-      "purpose": "Qualified versioned terms and governed procedure constraints where applicable; catalogue requires-list reconciliation outstanding."
+      "purpose": "Qualified governed terms and required procedure conditions where applicable; catalogue requires-list reconciliation outstanding.",
+      "interfaces": [
+        "policy-evaluation",
+        "policy-definition-intake"
+      ]
     }
   ],
   "publicExports": [
@@ -507,6 +511,11 @@
       "port": "caching",
       "optional": true,
       "purpose": "Scoped advisory cache"
+    },
+    {
+      "port": "sourceChanges",
+      "optional": true,
+      "purpose": "Independent authentication and authoritative read-back for configured inbound source changes."
     }
   ]
 }

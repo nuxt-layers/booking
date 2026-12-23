@@ -66,6 +66,8 @@ Reviewed at `aa825e9a5b17674ac4bf75252f6728f826c4f0bf` in nuxt-layers/architectu
 
 ## Reviewed provider contracts
 
+Booking's conceptual record and applicable dependency descriptors were rechecked at the current governing revision [architecture catalogue](https://github.com/nuxt-layers/architecture/tree/de36c73ea30f89d5e925d991cdfc10e8079408be/docs/capabilities). See Booking, Asset, Attendance, Configuration and Policy in that catalogue for the reciprocal dependencies and resource-context requirements.
+
 Use accepted compatible public interfaces only; the current target mapping and specific gaps are in CONTRACT.md. These are informative evidence of the reviewed interfaces, not release pins or acceptance assertions.
 
 | Provider | Reviewed root contract |
@@ -74,7 +76,7 @@ Use accepted compatible public interfaces only; the current target mapping and s
 | iam-integration | [CONTRACT.md](https://github.com/nuxt-layers/iam-integration/blob/fa2b93329e4a3799812a07022b909af38f65d577/CONTRACT.md) |
 | configuration | [CONTRACT.md](https://github.com/nuxt-layers/configuration/blob/501c3296bedc7a784b56e4677bb42b147a13d861/CONTRACT.md) |
 | error-normalisation | [CONTRACT.md](https://github.com/nuxt-layers/error-normalisation/blob/0f9b3c3eb33f63113232e470ea3c896a07037191/CONTRACT.md) |
-| audit | [CONTRACT.md](https://github.com/nuxt-layers/audit/blob/97334f8946d96a15a15b29e2c8cbc353c209a68a/CONTRACT.md) |
+| audit | [CONTRACT.md](https://github.com/nuxt-layers/audit/blob/a88239bee2aab46a45e1f6170b18cf4b309799f8/CONTRACT.md) |
 | message-queue | [CONTRACT.md](https://github.com/nuxt-layers/message-queue/blob/90530e8e7ef98ef96270d057af651961466fb3e7/CONTRACT.md) |
 | theme-manager | [CONTRACT.md](https://github.com/nuxt-layers/theme-manager/blob/0decbacb1c8566ab4e1f9d0b784a27bf4c47115e/CONTRACT.md) |
 | ui | [CONTRACT.md](https://github.com/nuxt-layers/ui/blob/026bf19005e86bcf1496d7839c16570713aee17c/CONTRACT.md) |
@@ -83,6 +85,19 @@ Use accepted compatible public interfaces only; the current target mapping and s
 | authentication | [CONTRACT.md](https://github.com/nuxt-layers/authentication/blob/b63c122d4ea0533b4a52be6aeefc5db2ad9c2d91/CONTRACT.md) |
 | authorisation | [CONTRACT.md](https://github.com/nuxt-layers/authorisation/blob/20b2c1ca05bed068e73516fc57d0fc1e21043210/CONTRACT.md) |
 | profile | [CONTRACT.md](https://github.com/nuxt-layers/profile/blob/dcb758c477f46f16d3934a00f98101aff1e9412d/CONTRACT.md) |
+| asset | [CONTRACT.md](https://github.com/nuxt-layers/asset/blob/6c15557000673ec553b6e93bdd329bd2ab6327ea/CONTRACT.md) |
+| attendance | [CONTRACT.md](https://github.com/nuxt-layers/attendance/blob/ed2b62e309ee564fa11fa042d4c99b94e6396888/CONTRACT.md) |
+
+### Reviewed proposals (not accepted interfaces)
+
+These are reconciliation evidence only; do not use them as production dependency pins.
+
+| Provider | Proposal | Reviewed contract |
+|---|---|---|
+| billing | [PR #1](https://github.com/nuxt-layers/billing/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/billing/blob/a5d8d500ca06e28daa906f08cf5666bbc0c232e8/CONTRACT.md) |
+| caching | [PR #2](https://github.com/nuxt-layers/caching/pull/2) | [CONTRACT.md](https://github.com/nuxt-layers/caching/blob/f53cd1f806633e801672d5a6668af397b0b475ac/CONTRACT.md) |
+| notifications | [PR #1](https://github.com/nuxt-layers/notifications/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/notifications/blob/7274b652e2996f4aad7a1e0ca16c4b717f5d4ca0/CONTRACT.md) |
+| audit | [PR #4](https://github.com/nuxt-layers/audit/pull/4) | [CONTRACT.md](https://github.com/nuxt-layers/audit/blob/e61afcb7ab2e52351bf9249929d016306a006c9a/CONTRACT.md) |
 
 ## Applicable external standards and reference material
 
