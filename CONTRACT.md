@@ -223,7 +223,7 @@ export type BookingBindings<E = unknown> = {
   integrations?: AuthorityPort
   scheduler?: { register(tasks: readonly BookingTask[]): MaybePromise<void> }
   workflow?: { qualify: ProviderCall<ObligationRequest, ObligationReply> }
-  policy?: { qualify: ProviderCall<ScopeFactRequest, QualifiedFact> }
+  policy?: { qualify: ProviderCall<ScopeFactRequest, QualifiedFact>; versioned?: BookingVersionedPolicy }
   legalCompliance?: { qualify: ProviderCall<ScopeFactRequest, QualifiedFact> }
   privacy?: { qualify: ProviderCall<ScopeFactRequest, QualifiedFact> }
   asset?: { qualify: ProviderCall<ScopeFactRequest, QualifiedFact>; commitment?: ProviderCall<ObligationRequest, ObligationReply> }
@@ -295,7 +295,7 @@ Declare the available public contract version even if the provider is a publishe
 | PaymentGateway | Unpublished compatible version | Conditional/optional | payment-queries, payment-reconciliation | Owner target facet proposed in PR #1; see Resources; no accepted compatible provider version. |
 | AttendanceService | ^1 | Conditional/optional | presence-observations, attendance-findings, participation-eligibility, attendance-views, participation-history, attendance-change | Published target 1; activity/standing and findings mapping below. |
 | Location | ^1.0.0 | Conditional/optional | place-registry, place-verification | Published target 1.0.0; place evidence only. |
-| Policy | Unpublished compatible version | Conditional/optional | policy-evaluation, policy-definition-intake | Owner target facet proposed in PR #1; catalogue correction proposed in architecture PR #191 (see Resources). |
+| Policy | Coordinated target 1 (publication pending) | Conditional/optional | policy-evaluation, policy-definition-intake | Owner's full target contract in Policy PR #2; use the versioned binding below, not an inferred legacy mapping. |
 
 #### Binding rules and readiness
 
@@ -956,3 +956,20 @@ The following observable conditions apply to implementation and independent cons
 | G4 | Integrated host | Compose native and selected external/commerce/attendance/course flows through public contracts, verify actual authority and end-to-end outcomes, no host-owned reusable booking rules; protected workspace and direct API enforcement, source outage/recovery, independent installation isolation and applicable APP-01–04 and selected provider gates. |
 
 Acceptance requires reconciliation of the provider entries in Host passes. The source design settles ownership and intended semantics; exact provider binding compatibility and production readiness remain to be evidenced.
+
+
+## Policy versioned definition and evaluation binding (compatibility 1)
+
+The existing generic `policy.qualify` projection is retained for compatible narrow constraints; it cannot stand in for a versioned definition or required procedure. Booking owns the declared booking facts, operators/outcomes meaning, scope eligibility, immutable proposal and execution. The Policy owner owns rule applicability, precedence, versions and procedure requirements, not Booking's decision. Use the full PolicyService contract through a separately composed scoped provider. The following additive `versioned` member is a structural compile-time projection of the published target and not a runtime import of Policy.
+
+~~~ts
+import type { PolicyService, Definition, EvaluationInput, Evaluation, OperationBinding, Result, Qualification, Ref as PolicyRef } from '@nuxt-layers/policy'
+export type BookingVersionedPolicy<C = ProviderRequest> = Pick<PolicyService<C>,
+  'registerDefinitions'|'resolvePolicy'|'evaluatePolicy'|'qualifyEvaluation'>
+~~~
+
+At trusted composition, submit complete source-owned Definition contributions through registerDefinitions: exact semantic version, scope combinations, field types/bounds, source operation IDs, outcome semantics, exhaustive precedence/combination, declared procedure routes/parameter types, absence treatment and retention class. These are Booking-owned declarative inputs, not guesses derived from a legacy numeric version or a user request. Require successful registration against the exact immutable definition before the selected governed mode becomes ready. A numeric legacy version maps only to a unique explicitly registered semantic-version alias from the Booking definition registry, with complete semantic identity; no conversion by convention. Source context is the verified workload and actual tenant/group, not the end-user assertion. The provider adapter receives ProviderRequest after authority resolution, maps Booking Ref.source to Policy Ref.owner, actual installationId plus tenantId/groupId to Policy scope.kind='group' with id/owningGroupId equal to that group; ownerAccountId and any organisationId derive only from verified ownership (not creator or caller). Use exact source operation/ref and source revision and Cryptographic proposal digest in OperationBinding; request deadline bounds the call, does not prove cancellation.
+
+Construct Facts only from Booking-owned validated domain facts and the registered field declarations. Boolean values remain boolean, decimals/integers convert from exact canonical source text, typed identifiers are scoped and verified through source ownership (never stringify an arbitrary Ref). Enumerated set, timestamp, required and missing values follow Policy's declared schema. Refuse unsupported or lossy conversion. Result.ok is not permission: inspect Evaluation.status, exact definition/revision/digest, scope, operation and expiry; none of unknown/unavailable/invalid/expired/indeterminate/superseded/not_yet_effective permits. For positively confirmed no_applicable_policy use the Booking definition's declared absence treatment; never infer absence from an unavailable or incomplete response. For resolved map the owner-declared outcome only through Booking's own enforcement table, independently check IAM and booking domain constraints, preserve the exact full requiredProcedures array and qualification. If any procedure is required, independently obtain current Workflow proofs and recheck Policy.qualifyEvaluation before admission; bind prior evaluation, exact operation and previous governing revision. Never flatten a required procedure to a favourable generic boolean. Generic qualify remains supported only when the result is losslessly representable by QualifiedFact and contains no unrepresented obligations; otherwise return refused/unknown and use the versioned facet. No positive rule from cache alone; receipt and source validity are upper limits, and recheck currentness at the consequential operation. No Policy callback into Booking mutation.
+
+The prior provider matrix reference to unpublished Policy remains a master-branch publication status until Policy PR #2 and the Binding reconciliation are accepted. This is a coordinated target contract, not a released provider. Independent substitutes exercise registration, exact decimal/fact validation, confirmed absence versus unknown, disallowed outcomes, changed revisions, required procedure route/parameters, missing completion and expiry.
