@@ -82,8 +82,8 @@ Use accepted compatible public interfaces only; the current target mapping and s
 | ui | [CONTRACT.md](https://github.com/nuxt-layers/ui/blob/026bf19005e86bcf1496d7839c16570713aee17c/CONTRACT.md) |
 | location | [CONTRACT.md](https://github.com/nuxt-layers/location/blob/205c3172fba25b7200353be24419016ea098352f/CONTRACT.md) |
 | identity | [CONTRACT.md](https://github.com/nuxt-layers/identity/blob/7cfb0d0bc6ebb824575827798e5507f4a511db57/CONTRACT.md) |
-| authentication | [CONTRACT.md](https://github.com/nuxt-layers/authentication/blob/b63c122d4ea0533b4a52be6aeefc5db2ad9c2d91/CONTRACT.md) |
-| authorisation | [CONTRACT.md](https://github.com/nuxt-layers/authorisation/blob/20b2c1ca05bed068e73516fc57d0fc1e21043210/CONTRACT.md) |
+| authentication | [CONTRACT.md](https://github.com/nuxt-layers/authentication/blob/8ac9f8d1f2579a16a64fb819034d0374548d1f0e/CONTRACT.md) |
+| authorisation | [CONTRACT.md](https://github.com/nuxt-layers/authorisation/blob/188c252eddef4b7499a7019735e4455fe76b39f9/CONTRACT.md) |
 | profile | [CONTRACT.md](https://github.com/nuxt-layers/profile/blob/dcb758c477f46f16d3934a00f98101aff1e9412d/CONTRACT.md) |
 | asset | [CONTRACT.md](https://github.com/nuxt-layers/asset/blob/6c15557000673ec553b6e93bdd329bd2ab6327ea/CONTRACT.md) |
 | attendance | [CONTRACT.md](https://github.com/nuxt-layers/attendance/blob/ed2b62e309ee564fa11fa042d4c99b94e6396888/CONTRACT.md) |
@@ -97,7 +97,7 @@ These are reconciliation evidence only; do not use them as production dependency
 |---|---|---|
 | caching | [PR #2](https://github.com/nuxt-layers/caching/pull/2) | [CONTRACT.md](https://github.com/nuxt-layers/caching/blob/5847422a117ecdb7a9e4cbe5e674ff22d9424c0e/CONTRACT.md) |
 | notifications | [PR #1](https://github.com/nuxt-layers/notifications/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/notifications/blob/7274b652e2996f4aad7a1e0ca16c4b717f5d4ca0/CONTRACT.md) |
-| iam-integration | [PR #29](https://github.com/nuxt-layers/iam-integration/pull/29) | [CONTRACT.md](https://github.com/nuxt-layers/iam-integration/blob/c825dabd60d6bf852c239f1b575735ccddaf4230/CONTRACT.md) |
+| iam-integration | [PR #29](https://github.com/nuxt-layers/iam-integration/pull/29) | [CONTRACT.md](https://github.com/nuxt-layers/iam-integration/blob/d355a0b34a8bdf6142990cc4d77c9f0962c27b05/CONTRACT.md) |
 | configuration | [PR #34](https://github.com/nuxt-layers/configuration/pull/34) | [CONTRACT.md](https://github.com/nuxt-layers/configuration/blob/7c18d9da6ade3739f372ddb24b6048e44263ad5b/CONTRACT.md) |
 | logging | [PR #1](https://github.com/nuxt-layers/logging/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/logging/blob/f6538d9a89c8a6b925fcd4e7adc2680bb9512133cdd5453f9a9780ba7864e1ed/CONTRACT.md) |
 | uuid-generator | [PR #1](https://github.com/nuxt-layers/uuid-generator/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/uuid-generator/blob/32ce075b533f0b5e82298ba594621fcefb4948ed/CONTRACT.md) |
@@ -119,8 +119,9 @@ These are reconciliation evidence only; do not use them as production dependency
 | payment-gateway | [PR #1](https://github.com/nuxt-layers/payment-gateway/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/payment-gateway/blob/7ec43bace1f323dc957f74557d9ba217efbd1cff/CONTRACT.md) |
 | theme-manager | [PR #50](https://github.com/nuxt-layers/theme-manager/pull/50) | [CONTRACT.md](https://github.com/nuxt-layers/theme-manager/blob/f2335774e85fa02926c8025e57acbe9a8482378b/CONTRACT.md) |
 | ui | [PR #14](https://github.com/nuxt-layers/ui/pull/14) | [CONTRACT.md](https://github.com/nuxt-layers/ui/blob/4c5ce0ffda286e5c22aae6ec0e9ceed06433eb7b/CONTRACT.md) |
+| authentication | [PR #78](https://github.com/nuxt-layers/authentication/pull/78) | [CONTRACT.md](https://github.com/nuxt-layers/authentication/blob/e1b16e86a692cf049106bff85083b697c659dff1/CONTRACT.md) |
 
-Architecture reconciliation: [PR #191](https://github.com/nuxt-layers/architecture/pull/191), Policy and Asset conceptual descriptors and records. Membership: [conceptual record](https://github.com/nuxt-layers/architecture/blob/de36c73ea30f89d5e925d991cdfc10e8079408be/docs/capabilities/membership/capability-record.md); owning repository not retrievable, so no provider publication asserted.
+Architecture reconciliation: [PR #191](https://github.com/nuxt-layers/architecture/pull/191), Policy and Asset conceptual descriptors and records, and Booking's canonical Authorisation permission naming. Membership: [conceptual record](https://github.com/nuxt-layers/architecture/blob/de36c73ea30f89d5e925d991cdfc10e8079408be/docs/capabilities/membership/capability-record.md); owning repository not retrievable, so no provider publication asserted.
 
 ## Applicable external standards and reference material
 
