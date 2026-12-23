@@ -76,7 +76,7 @@ Use accepted compatible public interfaces only; the current target mapping and s
 | iam-integration | [CONTRACT.md](https://github.com/nuxt-layers/iam-integration/blob/fa2b93329e4a3799812a07022b909af38f65d577/CONTRACT.md) |
 | configuration | [CONTRACT.md](https://github.com/nuxt-layers/configuration/blob/501c3296bedc7a784b56e4677bb42b147a13d861/CONTRACT.md) |
 | error-normalisation | [CONTRACT.md](https://github.com/nuxt-layers/error-normalisation/blob/0f9b3c3eb33f63113232e470ea3c896a07037191/CONTRACT.md) |
-| audit | [CONTRACT.md](https://github.com/nuxt-layers/audit/blob/a88239bee2aab46a45e1f6170b18cf4b309799f8/CONTRACT.md) |
+| audit | [CONTRACT.md](https://github.com/nuxt-layers/audit/blob/1303c9987ab3c322d04d9cdd8a70020acae1543a/CONTRACT.md) |
 | message-queue | [CONTRACT.md](https://github.com/nuxt-layers/message-queue/blob/90530e8e7ef98ef96270d057af651961466fb3e7/CONTRACT.md) |
 | theme-manager | [CONTRACT.md](https://github.com/nuxt-layers/theme-manager/blob/0decbacb1c8566ab4e1f9d0b784a27bf4c47115e/CONTRACT.md) |
 | ui | [CONTRACT.md](https://github.com/nuxt-layers/ui/blob/026bf19005e86bcf1496d7839c16570713aee17c/CONTRACT.md) |
@@ -87,6 +87,7 @@ Use accepted compatible public interfaces only; the current target mapping and s
 | profile | [CONTRACT.md](https://github.com/nuxt-layers/profile/blob/dcb758c477f46f16d3934a00f98101aff1e9412d/CONTRACT.md) |
 | asset | [CONTRACT.md](https://github.com/nuxt-layers/asset/blob/6c15557000673ec553b6e93bdd329bd2ab6327ea/CONTRACT.md) |
 | attendance | [CONTRACT.md](https://github.com/nuxt-layers/attendance/blob/ed2b62e309ee564fa11fa042d4c99b94e6396888/CONTRACT.md) |
+| billing | [CONTRACT.md](https://github.com/nuxt-layers/billing/blob/2c8375439dcfcaa888d18562685ace4822012c30/CONTRACT.md) |
 
 ### Reviewed proposals (not accepted interfaces)
 
@@ -94,10 +95,32 @@ These are reconciliation evidence only; do not use them as production dependency
 
 | Provider | Proposal | Reviewed contract |
 |---|---|---|
-| billing | [PR #1](https://github.com/nuxt-layers/billing/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/billing/blob/a5d8d500ca06e28daa906f08cf5666bbc0c232e8/CONTRACT.md) |
-| caching | [PR #2](https://github.com/nuxt-layers/caching/pull/2) | [CONTRACT.md](https://github.com/nuxt-layers/caching/blob/f53cd1f806633e801672d5a6668af397b0b475ac/CONTRACT.md) |
+| caching | [PR #2](https://github.com/nuxt-layers/caching/pull/2) | [CONTRACT.md](https://github.com/nuxt-layers/caching/blob/5847422a117ecdb7a9e4cbe5e674ff22d9424c0e/CONTRACT.md) |
 | notifications | [PR #1](https://github.com/nuxt-layers/notifications/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/notifications/blob/7274b652e2996f4aad7a1e0ca16c4b717f5d4ca0/CONTRACT.md) |
-| audit | [PR #4](https://github.com/nuxt-layers/audit/pull/4) | [CONTRACT.md](https://github.com/nuxt-layers/audit/blob/e61afcb7ab2e52351bf9249929d016306a006c9a/CONTRACT.md) |
+| iam-integration | [PR #29](https://github.com/nuxt-layers/iam-integration/pull/29) | [CONTRACT.md](https://github.com/nuxt-layers/iam-integration/blob/c825dabd60d6bf852c239f1b575735ccddaf4230/CONTRACT.md) |
+| configuration | [PR #34](https://github.com/nuxt-layers/configuration/pull/34) | [CONTRACT.md](https://github.com/nuxt-layers/configuration/blob/7c18d9da6ade3739f372ddb24b6048e44263ad5b/CONTRACT.md) |
+| logging | [PR #1](https://github.com/nuxt-layers/logging/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/logging/blob/f6538d9a89c8a6b925fcd4e7adc2680bb9512133cdd5453f9a9780ba7864e1ed/CONTRACT.md) |
+| uuid-generator | [PR #1](https://github.com/nuxt-layers/uuid-generator/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/uuid-generator/blob/32ce075b533f0b5e82298ba594621fcefb4948ed/CONTRACT.md) |
+| message-queue | [PR #5](https://github.com/nuxt-layers/message-queue/pull/5) | [CONTRACT.md](https://github.com/nuxt-layers/message-queue/blob/09b1324c0715a1c44b5cbf365677e182b63306cc/CONTRACT.md) |
+| asset | [PR #3](https://github.com/nuxt-layers/asset/pull/3) | [CONTRACT.md](https://github.com/nuxt-layers/asset/blob/49b3470a028ccc4cf1d351d6498db30cdb3e2e9e/CONTRACT.md) |
+| infrastructure | [PR #56](https://github.com/nuxt-layers/infrastructure/pull/56) | [CONTRACT.md](https://github.com/nuxt-layers/infrastructure/blob/f817dabdbe15cc79328a0b56756dc160f4a68936/CONTRACT.md) |
+| policy | [PR #1](https://github.com/nuxt-layers/policy/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/policy/blob/2cf3c87c0c0d36293b424f7275920664a5c2eed906b32d8897c6484ec13df11b/CONTRACT.md) |
+| integrations | [PR #1](https://github.com/nuxt-layers/integrations/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/integrations/blob/081bf797800ae0cfd112a9fe91cb3c672c5259ce/CONTRACT.md) |
+| scheduler | [PR #2](https://github.com/nuxt-layers/scheduler/pull/2) | [CONTRACT.md](https://github.com/nuxt-layers/scheduler/blob/5d8b24876a2834974e88584d5bd89dae27eb8c0a/CONTRACT.md) |
+| workflow | [PR #1](https://github.com/nuxt-layers/workflow/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/workflow/blob/137bfdf2d823b140f8a51677b5c3b1d89ad088aa/CONTRACT.md) |
+| legal-compliance | [PR #1](https://github.com/nuxt-layers/legal-compliance/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/legal-compliance/blob/c29830b14e6751c64ce74d9c11af87944f44d91c/CONTRACT.md) |
+| privacy | [PR #1](https://github.com/nuxt-layers/privacy/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/privacy/blob/ca921392e3599a0c4229a7d9f80d248b91b9bd62/CONTRACT.md) |
+| facility | [PR #1](https://github.com/nuxt-layers/facility/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/facility/blob/7330749fe93311dd1354725fbbf6b8a528287edd/CONTRACT.md) |
+| events | [PR #1](https://github.com/nuxt-layers/events/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/events/blob/52758cb731849585650c98a1781fc62e89006abe/CONTRACT.md) |
+| course | [PR #1](https://github.com/nuxt-layers/course/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/course/blob/0cf372448a20a2d4237a4cfabd8e8c788a67a496/CONTRACT.md) |
+| inventory | [PR #1](https://github.com/nuxt-layers/inventory/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/inventory/blob/4c02debbd67e25df98f4612e1699148f721e7aa9/CONTRACT.md) |
+| subscription | [PR #1](https://github.com/nuxt-layers/subscription/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/subscription/blob/ce744e54b66678e250129ee81e48f15bf92a3897/CONTRACT.md) |
+| order | [PR #1](https://github.com/nuxt-layers/order/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/order/blob/50cd68c4bf54d6326e0b67d46cea0d0f0c1195fd/CONTRACT.md) |
+| payment-gateway | [PR #1](https://github.com/nuxt-layers/payment-gateway/pull/1) | [CONTRACT.md](https://github.com/nuxt-layers/payment-gateway/blob/7ec43bace1f323dc957f74557d9ba217efbd1cff/CONTRACT.md) |
+| theme-manager | [PR #50](https://github.com/nuxt-layers/theme-manager/pull/50) | [CONTRACT.md](https://github.com/nuxt-layers/theme-manager/blob/f2335774e85fa02926c8025e57acbe9a8482378b/CONTRACT.md) |
+| ui | [PR #14](https://github.com/nuxt-layers/ui/pull/14) | [CONTRACT.md](https://github.com/nuxt-layers/ui/blob/4c5ce0ffda286e5c22aae6ec0e9ceed06433eb7b/CONTRACT.md) |
+
+Architecture reconciliation: [PR #191](https://github.com/nuxt-layers/architecture/pull/191), Policy and Asset conceptual descriptors and records. Membership: [conceptual record](https://github.com/nuxt-layers/architecture/blob/de36c73ea30f89d5e925d991cdfc10e8079408be/docs/capabilities/membership/capability-record.md); owning repository not retrievable, so no provider publication asserted.
 
 ## Applicable external standards and reference material
 
