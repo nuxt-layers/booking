@@ -65,8 +65,7 @@
     },
     {
       "capability": "UUIDGenerator",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "1",
       "optional": false,
       "interfaces": [
         "generate-uuid"
