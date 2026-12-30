@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "booking",
+  "name": "Booking",
+  "description": "Owns time-specific reservation intent, holds, confirmation, allocation and release against offered capacity.",
+  "kind": "capability",
+  "subtype": "service",
+  "classification": "domain",
+  "ownership": "domain",
+  "designRecord": "docs/capabilities/booking/capability-record.md",
+  "provides": [
+    {
+      "id": "availability",
+      "type": "service",
+      "description": "Scoped offering and advisory availability queries."
+    },
+    {
+      "id": "reservation-hold",
+      "type": "service",
+      "description": "Bounded native or verified external capacity holds."
+    },
+    {
+      "id": "reservation-confirmation",
+      "type": "service",
+      "description": "Authoritative confirmation after required capacity and prerequisites."
+    },
+    {
+      "id": "reservation-change",
+      "type": "service",
+      "description": "Atomic native amendment, cancellation, release and reconciled external changes."
+    },
+    {
+      "id": "reservation-history",
+      "type": "service",
+      "description": "Scoped reservation details, lineage and outcome evidence."
+    },
+    {
+      "id": "offering-management",
+      "type": "service",
+      "description": "Offering, pool, supply and booking rule lifecycle."
+    },
+    {
+      "id": "recurring-reservations",
+      "type": "service",
+      "description": "Bounded series and per-occurrence outcomes."
+    },
+    {
+      "id": "waitlist",
+      "type": "service",
+      "description": "Eligible queue, offer holds and response."
+    },
+    {
+      "id": "booking-entitlement",
+      "type": "service",
+      "description": "Purpose-scoped reservation eligibility and beneficiary references."
+    },
+    {
+      "id": "booking-reconciliation",
+      "type": "service",
+      "description": "Durable actions, authority changes and recovery."
+    },
+    {
+      "id": "booking-reporting",
+      "type": "service",
+      "description": "Authorised native queries, measures and import/export."
+    },
+    {
+      "id": "booking-events",
+      "type": "event",
+      "description": "Versioned source-owned booking events."
+    },
+    {
+      "id": "booking-presentation",
+      "type": "presentation",
+      "description": "Separable Booking workspace and components."
+    },
+    {
+      "id": "booking-help",
+      "type": "data",
+      "description": "Native contextual help resources."
+    },
+    {
+      "id": "booking-messages",
+      "type": "data",
+      "description": "Native interface and error messages."
+    }
+  ],
+  "requires": [
+    {
+      "id": "clock",
+      "optional": false,
+      "rationale": "Trusted time and calendar interpretation.",
+      "scope": "Reservation time semantics"
+    },
+    {
+      "id": "iam-integration",
+      "optional": false,
+      "rationale": "Trusted caller, scope and authorisation.",
+      "scope": "Protected and public scope decisions"
+    },
+    {
+      "id": "configuration",
+      "optional": false,
+      "rationale": "Versioned effective settings.",
+      "scope": "Booking configuration"
+    },
+    {
+      "id": "random-signature",
+      "optional": false,
+      "rationale": "Stable opaque IDs.",
+      "scope": "Owned identifiers"
+    },
+    {
+      "id": "error-normalisation",
+      "optional": false,
+      "rationale": "Safe source error projection.",
+      "scope": "Public errors"
+    },
+    {
+      "id": "audit",
+      "optional": false,
+      "rationale": "Accountable evidence custody.",
+      "scope": "Operational writes"
+    },
+    {
+      "id": "logging",
+      "optional": false,
+      "rationale": "Structured operational diagnostics.",
+      "scope": "Operational diagnostics"
+    },
+    {
+      "id": "message-queue",
+      "optional": false,
+      "rationale": "Durable source event handoff.",
+      "scope": "Operational event exchange"
+    },
+    {
+      "id": "integrations",
+      "optional": true,
+      "rationale": "Verified external authority operations.",
+      "scope": "External authority",
+      "absenceMode": "Native scopes remain available; external scopes cannot activate."
+    },
+    {
+      "id": "scheduler",
+      "optional": true,
+      "rationale": "Due maintenance triggers.",
+      "scope": "Optional scheduled maintenance",
+      "absenceMode": "Native expiry enforced on admission; host invokes documented worker."
+    },
+    {
+      "id": "workflow",
+      "optional": true,
+      "rationale": "Durable execution and governed procedure evidence.",
+      "scope": "Configured cross-owner or approval flows",
+      "absenceMode": "Affected flows unavailable; native free booking remains."
+    },
+    {
+      "id": "caching",
+      "optional": true,
+      "rationale": "Scoped advisory cache.",
+      "scope": "Advisory queries",
+      "absenceMode": "Read authoritative source."
+    },
+    {
+      "id": "notifications",
+      "optional": true,
+      "rationale": "Booking notice intent and receipt.",
+      "scope": "Configured notices",
+      "absenceMode": "No optional notices; mandatory notice flow unavailable."
+    },
+    {
+      "id": "theme-manager",
+      "optional": true,
+      "rationale": "Effective theme for presentation.",
+      "scope": "Enabled GUI",
+      "absenceMode": "Headless operation only."
+    },
+    {
+      "id": "ui",
+      "optional": true,
+      "rationale": "Shared presentation primitives.",
+      "scope": "Enabled GUI",
+      "absenceMode": "Headless operation only."
+    },
+    {
+      "id": "legal-compliance",
+      "optional": true,
+      "rationale": "Verified applicable legal obligations and exceptions.",
+      "scope": "Applicable legal constraints",
+      "absenceMode": "Affected regulated operations unavailable if obligations cannot be established."
+    },
+    {
+      "id": "privacy",
+      "optional": true,
+      "rationale": "Verified retention, rights, disposition and legal hold decisions.",
+      "scope": "Applicable privacy decisions",
+      "absenceMode": "Refuse affected disposition or processing requiring a decision."
+    },
+    {
+      "id": "asset",
+      "optional": true,
+      "rationale": "Verified asset eligibility, restrictions and custody commitments.",
+      "scope": "Asset-backed offerings",
+      "absenceMode": "Asset-backed offering unavailable; native abstract pools remain available."
+    },
+    {
+      "id": "facility",
+      "optional": true,
+      "rationale": "Verified facility resource constraints.",
+      "scope": "Facility-backed offerings",
+      "absenceMode": "Facility-backed offering unavailable."
+    },
+    {
+      "id": "events",
+      "optional": true,
+      "rationale": "Verified session programme, ceiling and closures.",
+      "scope": "Event-backed offerings",
+      "absenceMode": "Event-backed offering unavailable."
+    },
+    {
+      "id": "course",
+      "optional": true,
+      "rationale": "Verified course/session restrictions where nominated.",
+      "scope": "Course-backed offerings",
+      "absenceMode": "Course-backed offering unavailable."
+    },
+    {
+      "id": "inventory",
+      "optional": true,
+      "rationale": "Authoritative stock commitment receipts.",
+      "scope": "Stock-dependent booking",
+      "absenceMode": "Stock-dependent confirmation unavailable."
+    },
+    {
+      "id": "membership",
+      "optional": true,
+      "rationale": "Verified scheme benefit eligibility/quota.",
+      "scope": "Scheme-dependent booking",
+      "absenceMode": "Scheme-dependent confirmation unavailable."
+    },
+    {
+      "id": "subscription",
+      "optional": true,
+      "rationale": "Verified entitlement facts.",
+      "scope": "Subscription-dependent booking",
+      "absenceMode": "Subscription-dependent confirmation unavailable."
+    },
+    {
+      "id": "order",
+      "optional": true,
+      "rationale": "Verified order acceptance where required.",
+      "scope": "Commercial acceptance prerequisites",
+      "absenceMode": "Affected confirmation unavailable; free booking remains."
+    },
+    {
+      "id": "billing",
+      "optional": true,
+      "rationale": "Verified charge/deposit requirement and receipt where required.",
+      "scope": "Charge and deposit evidence",
+      "absenceMode": "Affected confirmation unavailable; free booking remains."
+    },
+    {
+      "id": "payment-gateway",
+      "optional": true,
+      "rationale": "Verified funds-operation receipt where required.",
+      "scope": "Payment prerequisites",
+      "absenceMode": "Affected confirmation unavailable; free booking remains."
+    },
+    {
+      "id": "attendance",
+      "optional": true,
+      "rationale": "Verified participation evidence where required by configured outcome.",
+      "scope": "Attendance evidence",
+      "absenceMode": "Do not infer presence; native reservation remains."
+    },
+    {
+      "id": "location",
+      "optional": true,
+      "rationale": "Verified location facts when needed.",
+      "scope": "Location-backed constraints",
+      "absenceMode": "Affected location-dependent operation unavailable."
+    },
+    {
+      "id": "policy",
+      "optional": true,
+      "rationale": "Qualified governed terms and required procedure conditions; Booking retains enforcement and capacity ownership.",
+      "scope": "Offerings and operations subject to governed policy",
+      "absenceMode": "Refuse affected operation; independent ungated native operation remains available."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "asset",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "attendance",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "audit",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "authentication",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "authorisation",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "billing",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "caching",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "checkout",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "clock",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "configuration",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "course",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "enrolment",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "error-normalisation",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "events",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "export",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "facility",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "help",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "iam-integration",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "identity",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "integrations",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "inventory",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "legal-compliance",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "localisation",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "location",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "logging",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "logistics",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "membership",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "message-queue",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "notifications",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "observability",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "order",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "payment-gateway",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "pricing",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "privacy",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "process",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "profile",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "reporting",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "reviews",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "scheduler",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "search",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "subscription",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "theme-manager",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "time-attendance",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "ui",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "random-signature",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "workflow",
+      "type": "information-exchange",
+      "rationale": "Cooperate through the scoped public boundary defined in the Booking specification; actual requirements are declared separately."
+    },
+    {
+      "target": "policy",
+      "type": "information-exchange",
+      "rationale": "Policy evaluates governed terms and procedure conditions; Booking supplies registered domain definitions and qualified facts and enforces the result without deriving IAM authority."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0001",
+    "ADR-0006",
+    "ADR-0009",
+    "ADR-0011",
+    "ADR-0012",
+    "ADR-0016",
+    "ADR-0017",
+    "ADR-0018",
+    "ADR-0019",
+    "ADR-0020",
+    "ADR-0022"
+  ],
+  "unresolvedRelationships": [],
+  "presentation": "optional"
+}
